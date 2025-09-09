@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruthvi Rahul | Mechanical Engineer & Software Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chosen Palette: Slate and Teal -->
+    <!-- Application Structure Plan: A single-page portfolio layout with a sticky navigation bar for smooth scrolling between sections. The structure includes: 1) A Hero section for immediate impact. 2) An interactive Skills section with category filters to allow recruiters to quickly find relevant qualifications. 3) A grid-based Project portfolio to showcase practical work clearly. 4) A vertical timeline for Education & Achievements to present the candidate's journey in a narrative, visually engaging format. This structure was chosen because it's an intuitive and modern UX pattern for portfolios that allows for both linear and non-linear exploration of the candidate's diverse skill set, making it highly effective for time-constrained recruiters. -->
+    <!-- Visualization & Content Choices: 
+    - Candidate Skills -> Goal: Allow quick filtering of a large skill set -> Presentation: Clickable filter buttons and a grid of skill tags -> Interaction: Clicking a button instantly filters the visible skills using JS -> Justification: Far more efficient for a recruiter than reading a static table.
+    - Projects -> Goal: Showcase practical experience -> Presentation: Responsive grid of project cards with titles, descriptions, tech stacks, and links -> Interaction: Clickable links to GitHub/Demos -> Justification: A standard, clean, and effective UX pattern for portfolios.
+    - Education/Achievements -> Goal: Narrate candidate's journey and growth -> Presentation: Vertical timeline -> Interaction: Simple scroll -> Justification: More visually engaging and tells a better story than a bulleted list. 
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .section-heading {
+            color: #0f172a; /* slate-900 */
+        }
+        .skill-tag {
+            transition: all 0.2s ease-in-out;
+        }
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.375rem;
+            top: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            background-color: #fff;
+            border: 3px solid #0d9488; /* teal-600 */
+            border-radius: 9999px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center max-w-6xl">
+            <a href="#" class="text-xl font-bold text-slate-800">Pruthvi Rahul</a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#skills" class="text-slate-600 hover:text-teal-600 transition">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-teal-600 transition">Projects</a>
+                <a href="#experience" class="text-slate-600 hover:text-teal-600 transition">Experience</a>
+                <a href="#contact" class="bg-teal-600 text-white px-4 py-2 rounded-md hover:bg-teal-700 transition">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-slate-600 focus:outline-none">
+                     <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+             <a href="#skills" class="block py-2 text-slate-600 hover:text-teal-600 transition">Skills</a>
+             <a href="#projects" class="block py-2 text-slate-600 hover:text-teal-600 transition">Projects</a>
+             <a href="#experience" class="block py-2 text-slate-600 hover:text-teal-600 transition">Experience</a>
+             <a href="#contact" class="block mt-2 bg-teal-600 text-white px-4 py-2 rounded-md hover:bg-teal-700 transition text-center">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 max-w-6xl text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">Pruthvi Rahul</h1>
+                <p class="mt-4 text-lg md:text-xl text-slate-600">Mechanical Engineer & Full-Stack Developer</p>
+                <p class="mt-4 max-w-2xl mx-auto text-slate-500">
+                    A highly motivated engineer bridging the gap between physical systems and modern software with a passion for creating efficient, user-centric applications.
+                </p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <a href="https://www.linkedin.com/in/pruthvi-rahul/" target="_blank" class="text-slate-500 hover:text-teal-600"><i data-lucide="linkedin" class="w-7 h-7"></i></a>
+                    <a href="https://github.com/Pruthvirahul" target="_blank" class="text-slate-500 hover:text-teal-600"><i data-lucide="github" class="w-7 h-7"></i></a>
+                    <a href="mailto:Rahulchary411@gmail.com" class="text-slate-500 hover:text-teal-600"><i data-lucide="mail" class="w-7 h-7"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-16 bg-white">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold section-heading">Technical Skills</h2>
+                    <p class="mt-2 text-slate-500 max-w-xl mx-auto">A versatile skill set spanning software development, engineering simulation, and cloud technologies. Filter by category to see more.</p>
+                </div>
+
+                <div id="skill-filters" class="flex flex-wrap justify-center gap-2 mb-8">
+                </div>
+
+                <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-16">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold section-heading">Projects Portfolio</h2>
+                    <p class="mt-2 text-slate-500">what all projects that i have done so far and few among them are mentioned below.</p>
+                </div>
+                <div id="projects-grid" class="grid md:grid-cols-2 gap-8">
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-16 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold section-heading">Experience & Education</h2>
+                    <p class="mt-2 text-slate-500">My journey through education, leadership roles, and practical achievements.</p>
+                </div>
+
+                <div class="relative pl-12 border-l-2 border-slate-200">
+                    <div id="timeline-container"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-slate-800 text-slate-300 py-12">
+        <div class="container mx-auto px-6 max-w-6xl text-center">
+            <h3 class="text-2xl font-bold text-white">Get In Touch</h3>
+            <p class="mt-2">Feel free to reach out for collaborations or just a friendly chat.</p>
+            <a href="mailto:Rahulchary411@gmail.com" class="mt-4 inline-block text-lg text-teal-400 hover:text-teal-300 transition">Rahulchary411@gmail.com</a>
+             <div class="mt-6 flex justify-center space-x-6">
+                <a href="https://www.linkedin.com/in/pruthvi-rahul/" target="_blank" class="hover:text-teal-400 transition"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                <a href="https://github.com/Pruthvirahul" target="_blank" class="hover:text-teal-400 transition"><i data-lucide="github" class="w-6 h-6"></i></a>
+                <a href="tel:+918019261304" class="hover:text-teal-400 transition"><i data-lucide="phone" class="w-6 h-6"></i></a>
+            </div>
+            <p class="mt-8 text-sm text-slate-500">&copy; 2024 Made with ❤️ by Pruthvi Rahul</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            lucide.createIcons();
+            
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const skillsData = [
+                { name: 'Python', category: 'Languages' },
+                { name: 'JavaScript', category: 'Languages' },
+                { name: 'TypeScript', category: 'Languages' },
+                { name: 'Java', category: 'Languages' },
+                { name: 'Kotlin', category: 'Languages' },
+                { name: 'C', category: 'Languages' },
+                { name: 'SQL', category: 'Languages' },
+                { name: 'React', category: 'Web & Mobile' },
+                { name: 'React Native', category: 'Web & Mobile' },
+                { name: 'Node.js', category: 'Web & Mobile' },
+                { name: 'Next.js', category: 'Web & Mobile' },
+                { name: 'Express.js', category: 'Web & Mobile' },
+                { name: 'HTML5', category: 'Web & Mobile' },
+                { name: 'CSS3', category: 'Web & Mobile' },
+                { name: 'Tailwind CSS', category: 'Web & Mobile' },
+                { name: 'Autocad', category: 'Eng & Simulation' },
+                { name: 'NumPy', category: 'Eng & Simulation' },
+                { name: 'Matplotlib', category: 'Eng & Simulation' },
+                { name: 'Solidworks', category: 'Eng & Simulation' },
+                { name: 'ESP32 and Arduino uno ', category: 'Hardware & Embedded' },
+                { name: 'Arduino', category: 'Hardware & Embedded' },
+                { name: 'Robotics', category: 'Hardware & Embedded' },
+                { name: 'MongoDB', category: 'Databases & Data' },
+                { name: 'MySQL', category: 'Databases & Data' },
+                { name: 'Pandas', category: 'Databases & Data' },
+                { name: 'Firestore', category: 'Databases & Data' },
+                { name: 'AWS', category: 'Cloud & Hosting' },
+                { name: 'GCP', category: 'Cloud & Hosting' },
+                { name: 'Firebase', category: 'Cloud & Hosting' },
+                { name: 'Heroku', category: 'Cloud & Hosting' },
+                { name: 'TensorFlow', category: 'AI / ML' },
+                { name: 'PyTorch', category: 'AI / ML' },
+                { name: 'Selenium', category: 'Automation' },
+                { name: 'Google Apps Script', category: 'Automation' },
+                { name: 'n8n', category: 'Automation' },
+                { name: 'Zapier', category: 'Automation' },
+                { name: 'Git', category: 'Tools & IDE' },
+                { name: 'Docker', category: 'Tools & IDE' },
+                { name: 'Postman', category: 'Tools & IDE' },
+                { name: 'Android Studio', category: 'Tools & IDE' },
+                { name: 'VS Code', category: 'Tools & IDE' },
+                { name: 'Figma', category: 'Tools & IDE' },
+                { name: 'JIRA', category: 'Tools & IDE' },
+            ];
+
+            const projectsData = [
+                {
+                    title: 'AI-Powered WhatsApp Business Automation',
+                    description: 'Developed an automation workflow using n8n to connect a WhatsApp Business account with Google Sheets. An LLM-powered dataset processes e-commerce keywords to trigger automated responses.',
+                    tags: ['n8n', 'WhatsApp API', 'Google Sheets', 'AI/LLM'],
+                    github: 'https://github.com/Pruthvirahul',
+                    live: null
+                },
+                {
+                    title: 'Beam Analysis & Reporting Tool',
+                    description: 'A Python-based tool to perform structural analysis on beams, calculating shear force, bending moment, and reactive support forces, and automatically generating PDF reports.',
+                    tags: ['Python', 'NumPy', 'Matplotlib', 'ReportLab'],
+                    github: 'https://github.com/Pruthvirahul',
+                    live: null
+                },
+                {
+                    title: 'Fitex - Fitness Tracking App',
+                    description: 'A native Android app to help users track fitness goals, with secure authentication and real-time data storage using Firebase and GCP.',
+                    tags: ['Kotlin', 'Firebase', 'GCP', 'Android Studio'],
+                    github: 'https://github.com/Pruthvirahul',
+                    live: null
+                },
+                {
+                    title: 'Doomscroll Blocker',
+                    description: 'A native Android app promoting digital well-being by leveraging Accessibility Services to limit excessive scrolling in other applications.',
+                    tags: ['Kotlin', 'Android', 'Accessibility'],
+                    github: 'https://github.com/Pruthvirahul',
+                    live: null
+                },
+                {
+                    title: 'Food4u - Food Delivery',
+                    description: 'A full-stack MERN application that allows users to browse restaurants and order food, featuring secure JWT-based authentication.',
+                    tags: ['React', 'Node.js', 'MongoDB', 'Express.js'],
+                    github: 'https://github.com/Pruthvirahul',
+                    live: 'https://example-live-demo.com'
+                }
+            ];
+
+            const timelineData = [
+                {
+                    year: '2023 - 2027',
+                    title: 'Bachelor of Engineering in Mechanical Engineering',
+                    institution: 'Osmania University, Hyderabad, India',
+                    description: 'Relevant Coursework: CAD, AutoCAD, Fusion 360, SolidWorks, Thermodynamics, Fluid Mechanics, Strength of Materials.'
+                },
+                {
+                    year: '2024',
+                    title: 'Lead Organizer, Department Tech Fest',
+                    institution: 'Leadership & Management',
+                    description: 'Spearheaded the planning and execution of the departmental technical festival, managing volunteers and coordinating multiple events.'
+                },
+                 {
+                    year: '2024',
+                    title: 'Robotics Event Mentor, Robocraze',
+                    institution: 'Mentorship & Teamwork',
+                    description: 'Collaborated in a small team to build an autonomous robot using ESP32 and Arduino. Mentored participants from both ECE and Mechanical departments.'
+                },
+                {
+                    year: '2023',
+                    title: 'Active Participant, University Tech Fest',
+                    institution: 'Competition & Problem-Solving',
+                    description: 'Competed in robotics and design challenges, showcasing practical engineering and problem-solving skills.'
+                },
+                 {
+                    year: '2023 - 2025',
+                    title: 'Google Cloud Skills Boost Certified',
+                    institution: 'Certification',
+                    description: 'Completed multiple learning paths and hands-on labs related to Google Cloud Platform infrastructure and services.'
+                },
+                {
+                    year: 'Ongoing',
+                    title: 'Continuous Learning',
+                    institution: 'Self-Directed Study',
+                    description: 'Actively enhances skills through comprehensive YouTube walkthroughs and Udemy courses, staying current with emerging technologies.'
+                }
+            ];
+
+            const skillFiltersContainer = document.getElementById('skill-filters');
+            const skillsGrid = document.getElementById('skills-grid');
+            
+            const categories = ['All', ...new Set(skillsData.map(skill => skill.category))];
+
+            categories.forEach(category => {
+                const button = document.createElement('button');
+                button.textContent = category;
+                button.dataset.category = category;
+                button.className = 'px-4 py-2 text-sm font-medium rounded-full transition skill-filter-btn';
+                if (category === 'All') {
+                    button.classList.add('bg-teal-600', 'text-white');
+                } else {
+                    button.classList.add('bg-slate-200', 'text-slate-700', 'hover:bg-slate-300');
+                }
+                skillFiltersContainer.appendChild(button);
+            });
+            
+            const renderSkills = (filter = 'All') => {
+                skillsGrid.innerHTML = '';
+                const filteredSkills = filter === 'All' ? skillsData : skillsData.filter(skill => skill.category === filter);
+                
+                filteredSkills.forEach(skill => {
+                    const skillElement = document.createElement('div');
+                    skillElement.className = 'skill-tag bg-white p-3 rounded-lg text-center shadow-sm border border-slate-200';
+                    skillElement.textContent = skill.name;
+                    skillsGrid.appendChild(skillElement);
+                });
+            };
+
+            skillFiltersContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('skill-filter-btn')) {
+                    const filter = e.target.dataset.category;
+                    renderSkills(filter);
+                    
+                    document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+                        btn.classList.remove('bg-teal-600', 'text-white');
+                        btn.classList.add('bg-slate-200', 'text-slate-700', 'hover:bg-slate-300');
+                    });
+                    
+                    e.target.classList.add('bg-teal-600', 'text-white');
+                    e.target.classList.remove('bg-slate-200', 'text-slate-700', 'hover:bg-slate-300');
+                }
+            });
+
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsData.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card bg-white p-6 rounded-lg shadow-md border border-slate-200';
+                
+                let tagsHTML = project.tags.map(tag => `<span class="inline-block bg-teal-100 text-teal-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">${tag}</span>`).join('');
+                
+                let linksHTML = `
+                    <a href="${project.github}" target="_blank" class="inline-flex items-center text-slate-500 hover:text-teal-600 transition mr-4">
+                        <i data-lucide="github" class="w-4 h-4 mr-1"></i> GitHub
+                    </a>
+                `;
+                if (project.live) {
+                    linksHTML += `
+                        <a href="${project.live}" target="_blank" class="inline-flex items-center text-slate-500 hover:text-teal-600 transition">
+                            <i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Live Demo
+                        </a>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <h3 class="text-xl font-bold text-slate-800">${project.title}</h3>
+                    <p class="mt-2 text-slate-500">${project.description}</p>
+                    <div class="mt-4 mb-4">${tagsHTML}</div>
+                    <div class="mt-auto">${linksHTML}</div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+
+            const timelineContainer = document.getElementById('timeline-container');
+            timelineData.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'timeline-item relative pb-8';
+                itemEl.innerHTML = `
+                    <p class="text-sm text-slate-500 mb-1">${item.year}</p>
+                    <h4 class="font-bold text-slate-800">${item.title}</h4>
+                    <p class="text-sm font-medium text-teal-600">${item.institution}</p>
+                    <p class="mt-1 text-slate-600 text-sm">${item.description}</p>
+                `;
+                timelineContainer.appendChild(itemEl);
+            });
+
+            renderSkills();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
+
